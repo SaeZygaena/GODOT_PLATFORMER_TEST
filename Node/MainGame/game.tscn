@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://ex28d2taf5tf"]
+
+[ext_resource type="PackedScene" uid="uid://bhduuuf0fslx5" path="res://Node/System/player_2_spawner.tscn" id="1_dolhc"]
+[ext_resource type="PackedScene" uid="uid://8mvxhg46kp8v" path="res://Node/Plateform/plateform.tscn" id="2_6deiy"]
+
+[node name="Game" type="Node2D"]
+
+[node name="Players_Spawner" parent="." node_paths=PackedStringArray("pos_one", "pos_two") instance=ExtResource("1_dolhc")]
+position = Vector2(566, 224)
+pos_one = NodePath("PosPlayer1")
+pos_two = NodePath("PosPlayer2")
+
+[node name="PosPlayer2" type="Marker2D" parent="Players_Spawner"]
+position = Vector2(-236, -69)
+
+[node name="PosPlayer1" type="Marker2D" parent="Players_Spawner"]
+position = Vector2(-365, -70)
+
+[node name="Ground" parent="." instance=ExtResource("2_6deiy")]
+position = Vector2(581.99994, 310)
+scale = Vector2(183.4879, -1.0040671)
