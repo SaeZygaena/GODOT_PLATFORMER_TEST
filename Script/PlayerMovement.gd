@@ -7,18 +7,27 @@ var direction = 1
 var can_dash = true
 var is_dashing = false
 
+var player_jumping = false;
+var player_running = false;
+var player_attacking = false;
+
 @export var id = 0;
+
+signal change_animation();
+signal change_frames();
 
 var attack := PlayerAttack.new()
 
 func _ready():
-	print(id);
+	#change_animation.connect($AnimatedSprite2D.change_animation)
+	#change_frames.connect($AnimatedSprite2D.change_spriteframe)
 	$AnimatedSprite2D.play()
 	$AnimatedSprite2D.animation = "Idle"
 	$TimerCooldown.timeout.connect(_on_timer_timeout)
 	$DashDuration.timeout.connect(_on_dash_timeout)
 	if (id == 1):
 		self.modulate = Color("e9d900");
+		change_frames.emit(id);
 	
 func _physics_process(delta):
 	var input_dir = 0;
@@ -71,10 +80,14 @@ func _physics_process(delta):
 		velocity.x += dash_velocity * direction
 	
 	if velocity.x != 0:
-		$AnimatedSprite2D.animation = "Walk"
+		if (!player_running):
+			player_running = true;
+			change_animation.emit();
 		$AnimatedSprite2D.flip_h = velocity.x < 0
 	else:
-		$AnimatedSprite2D.animation = "Idle"
+		if(player_running):
+			player_running = false
+			change_animation.emit();
 		
 	if $AnimatedSprite2D.flip_h:
 		direction = -1

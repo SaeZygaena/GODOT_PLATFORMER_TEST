@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://qq6dqcrd8r6k"]
+
+[ext_resource type="Script" uid="uid://exlmx8opwks2" path="res://Enemies/FlyingEnemyControl.gd" id="1_d3b5k"]
+[ext_resource type="Texture2D" uid="uid://cd4adbttnio53" path="res://Asset/Robot/ballred1.png" id="1_k73y4"]
+[ext_resource type="Texture2D" uid="uid://c153xmw6iijlt" path="res://Asset/Robot/ballred2.png" id="2_d3b5k"]
+[ext_resource type="Texture2D" uid="uid://dg604gmn7nhj1" path="res://Asset/Robot/ballred3.png" id="3_vc3l6"]
+[ext_resource type="Texture2D" uid="uid://be8tb6ruqval7" path="res://Asset/Robot/ballred4.png" id="4_n7462"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gecjt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_k73y4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_d3b5k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vc3l6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_n7462")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xxg23"]
+
+[node name="Enemy" type="CharacterBody2D" node_paths=PackedStringArray("nav_agent")]
+script = ExtResource("1_d3b5k")
+nav_agent = NodePath("NavigationAgent2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_gecjt")
+animation = &"Idle"
+frame_progress = 0.8145582
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_xxg23")
+
+[node name="TimerPositionChange" type="Timer" parent="."]
+autostart = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_max_distance = 10.0
+debug_enabled = true

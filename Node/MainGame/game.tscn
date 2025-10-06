@@ -1,21 +1,64 @@
-[gd_scene load_steps=3 format=3 uid="uid://ex28d2taf5tf"]
+[gd_scene load_steps=7 format=4 uid="uid://ex28d2taf5tf"]
 
 [ext_resource type="PackedScene" uid="uid://bhduuuf0fslx5" path="res://Node/System/player_2_spawner.tscn" id="1_dolhc"]
+[ext_resource type="PackedScene" uid="uid://qq6dqcrd8r6k" path="res://Enemies/ballbot.tscn" id="1_f1s6v"]
 [ext_resource type="PackedScene" uid="uid://8mvxhg46kp8v" path="res://Node/Plateform/plateform.tscn" id="2_6deiy"]
+[ext_resource type="TileSet" uid="uid://dhpc153q2x2uw" path="res://Asset/Tilesets/level.tres" id="3_f1s6v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f1s6v"]
+size = Vector2(384, 256)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_f1s6v"]
+vertices = PackedVector2Array(807.4219, 201.4375, 814.39844, 438.54688, 788.1328, 388.8203, 788.1328, 331.1797, 708.4219, 283.07813, 495.04688, 331.1797, 533.96875, 283.07813, 457.60156, 431.27344, 495.04688, 388.8203, 464.5625, 208.72656, 533.96875, 228.92188, 708.4219, 228.92188)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 3, 5, 6), PackedInt32Array(2, 1, 7, 8), PackedInt32Array(8, 7, 9, 5), PackedInt32Array(6, 5, 9, 10), PackedInt32Array(10, 9, 0, 11), PackedInt32Array(11, 0, 3, 4)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(448, 192, 824, 184, 832, 456, 440, 448)])
+agent_radius = 17.08
 
 [node name="Game" type="Node2D"]
+
+[node name="Ballbot" parent="." node_paths=PackedStringArray("area") instance=ExtResource("1_f1s6v")]
+position = Vector2(640, 320)
+area = NodePath("../AreaPatrol")
 
 [node name="Players_Spawner" parent="." node_paths=PackedStringArray("pos_one", "pos_two") instance=ExtResource("1_dolhc")]
 position = Vector2(566, 224)
 pos_one = NodePath("PosPlayer1")
 pos_two = NodePath("PosPlayer2")
 
-[node name="PosPlayer2" type="Marker2D" parent="Players_Spawner"]
-position = Vector2(-236, -69)
-
 [node name="PosPlayer1" type="Marker2D" parent="Players_Spawner"]
-position = Vector2(-365, -70)
+position = Vector2(-365, 159)
+
+[node name="PosPlayer2" type="Marker2D" parent="Players_Spawner"]
+position = Vector2(-236, 160)
+
+[node name="AreaPatrol" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaPatrol"]
+position = Vector2(640, 320)
+shape = SubResource("RectangleShape2D_f1s6v")
+
+[node name="ColorRect" type="ColorRect" parent="AreaPatrol"]
+offset_left = 448.0
+offset_top = 192.0
+offset_right = 832.0
+offset_bottom = 448.0
+color = Color(1, 1, 0, 0.22745098)
 
 [node name="Ground" parent="." instance=ExtResource("2_6deiy")]
-position = Vector2(581.99994, 310)
+position = Vector2(582, 500)
 scale = Vector2(183.4879, -1.0040671)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_f1s6v")
+
+[node name="Ground3" parent="NavigationRegion2D" instance=ExtResource("2_6deiy")]
+position = Vector2(632.00006, 360)
+scale = Vector2(4.7947907, -1.1741939)
+
+[node name="Ground2" parent="NavigationRegion2D" instance=ExtResource("2_6deiy")]
+position = Vector2(616, 256)
+scale = Vector2(2.598135, 1)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAASADgAAAABAAEAAAATADgAAAACAAEAAAAUADgAAAACAAEAAAAVADgAAAACAAEAAAAWADgAAAACAAEAAAAXADgAAAACAAEAAAAYADgAAAACAAEAAAAZADgAAAACAAEAAAAaADgAAAACAAEAAAAbADgAAAAFAAEAAAAbADkAAAAFAAUAAAAaADkAAAADAAUAAAAZADkAAAADAAUAAAAYADkAAAADAAUAAAAXADkAAAADAAUAAAAWADkAAAADAAUAAAAVADkAAAADAAUAAAAUADkAAAADAAUAAAATADkAAAADAAUAAAASADkAAAABAAUAAAAdADcAAAAJAAEAAAAeADcAAAAKAAEAAAAfADcAAAAKAAEAAAAgADcAAAAKAAEAAAAhADcAAAAKAAEAAAAiADcAAAAKAAEAAAAjADcAAAAKAAEAAAAkADcAAAAKAAEAAAAlADcAAAANAAEAAAAlADgAAAANAAUAAAAkADgAAAAMAAUAAAAjADgAAAAMAAUAAAAiADgAAAAMAAUAAAAhADgAAAAMAAUAAAAgADgAAAAMAAUAAAAfADgAAAAMAAUAAAAeADgAAAAMAAUAAAAdADgAAAAJAAUAAAAnADUAAAABAAgAAAAoADUAAAACAAgAAAApADUAAAACAAgAAAAqADUAAAACAAgAAAArADUAAAACAAgAAAAsADUAAAACAAgAAAAtADUAAAACAAgAAAAuADUAAAACAAgAAAAvADUAAAACAAgAAAAwADUAAAACAAgAAAAxADUAAAAFAAgAAAAxADYAAAAFAAwAAAAnADYAAAABAAwAAAAoADYAAAADAAwAAAApADYAAAADAAwAAAAqADYAAAADAAwAAAArADYAAAADAAwAAAAsADYAAAADAAwAAAAtADYAAAADAAwAAAAuADYAAAADAAwAAAAvADYAAAADAAwAAAAwADYAAAADAAwAAAA=")
+tile_set = ExtResource("3_f1s6v")

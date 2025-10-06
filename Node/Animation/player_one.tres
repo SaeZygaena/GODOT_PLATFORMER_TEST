@@ -1,75 +1,74 @@
-[gd_scene load_steps=23 format=3 uid="uid://pliovtjqs04h"]
+[gd_resource type="SpriteFrames" load_steps=20 format=3 uid="uid://bii0xio8abmba"]
 
-[ext_resource type="Script" uid="uid://bhjnr7a5uq2dj" path="res://Script/PlayerMovement_player2.gd" id="1_ndidt"]
-[ext_resource type="Texture2D" uid="uid://bmbrkddwm23yv" path="res://Asset/Battle_maid FREE/Battle_maid/attack_1.png" id="2_kfo2o"]
-[ext_resource type="Texture2D" uid="uid://34cvx6rnw2vr" path="res://Asset/Battle_maid FREE/Battle_maid/idle.png" id="3_jnxv1"]
-[ext_resource type="Texture2D" uid="uid://bw8c8cx3timw7" path="res://Asset/Battle_maid FREE/Battle_maid/running.png" id="4_xjcdv"]
+[ext_resource type="Texture2D" uid="uid://bmbrkddwm23yv" path="res://Asset/Battle_maid FREE/Battle_maid/attack_1.png" id="1_m8t72"]
+[ext_resource type="Texture2D" uid="uid://34cvx6rnw2vr" path="res://Asset/Battle_maid FREE/Battle_maid/idle.png" id="2_83tlp"]
+[ext_resource type="Texture2D" uid="uid://bw8c8cx3timw7" path="res://Asset/Battle_maid FREE/Battle_maid/running.png" id="3_wdrck"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o6sga"]
-atlas = ExtResource("2_kfo2o")
+atlas = ExtResource("1_m8t72")
 region = Rect2(0, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t0heo"]
-atlas = ExtResource("2_kfo2o")
+atlas = ExtResource("1_m8t72")
 region = Rect2(384, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nhrvf"]
-atlas = ExtResource("2_kfo2o")
+atlas = ExtResource("1_m8t72")
 region = Rect2(768, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bo7mn"]
-atlas = ExtResource("2_kfo2o")
+atlas = ExtResource("1_m8t72")
 region = Rect2(1152, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ihqv7"]
-atlas = ExtResource("2_kfo2o")
+atlas = ExtResource("1_m8t72")
 region = Rect2(1536, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t6gv4"]
-atlas = ExtResource("2_kfo2o")
+atlas = ExtResource("1_m8t72")
 region = Rect2(1920, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6y1xf"]
-atlas = ExtResource("3_jnxv1")
+atlas = ExtResource("2_83tlp")
 region = Rect2(0, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lgeok"]
-atlas = ExtResource("3_jnxv1")
+atlas = ExtResource("2_83tlp")
 region = Rect2(384, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kb6io"]
-atlas = ExtResource("3_jnxv1")
+atlas = ExtResource("2_83tlp")
 region = Rect2(768, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_468pj"]
-atlas = ExtResource("3_jnxv1")
+atlas = ExtResource("2_83tlp")
 region = Rect2(1152, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jtal7"]
-atlas = ExtResource("4_xjcdv")
+atlas = ExtResource("3_wdrck")
 region = Rect2(0, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hrblc"]
-atlas = ExtResource("4_xjcdv")
+atlas = ExtResource("3_wdrck")
 region = Rect2(384, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4hkw7"]
-atlas = ExtResource("4_xjcdv")
+atlas = ExtResource("3_wdrck")
 region = Rect2(768, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oufa7"]
-atlas = ExtResource("4_xjcdv")
+atlas = ExtResource("3_wdrck")
 region = Rect2(1152, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6a6nl"]
-atlas = ExtResource("4_xjcdv")
+atlas = ExtResource("3_wdrck")
 region = Rect2(1536, 0, 384, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ge1ma"]
-atlas = ExtResource("4_xjcdv")
+atlas = ExtResource("3_wdrck")
 region = Rect2(1920, 0, 384, 128)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_7iyms"]
+[resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -134,28 +133,3 @@ animations = [{
 "name": &"Walk",
 "speed": 5.0
 }]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dikg4"]
-radius = 16.0
-height = 54.0
-
-[node name="Player_2" type="CharacterBody2D"]
-script = ExtResource("1_ndidt")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-modulate = Color(0.9137255, 0.8509804, 0, 1)
-texture_filter = 1
-sprite_frames = SubResource("SpriteFrames_7iyms")
-animation = &"Idle"
-frame_progress = 0.311708
-
-[node name="CollisionPlayer" type="CollisionShape2D" parent="."]
-visible = false
-position = Vector2(-2, 4)
-shape = SubResource("CapsuleShape2D_dikg4")
-
-[node name="TimerCooldown" type="Timer" parent="."]
-wait_time = 0.2
-
-[node name="DashDuration" type="Timer" parent="."]
-wait_time = 0.05
